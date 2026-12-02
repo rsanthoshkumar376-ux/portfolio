@@ -61,7 +61,7 @@ export const Certifications: React.FC = () => {
 
             {/* Master PDF Download Button */}
             <a
-              href="/certificates/infosys-springboard-certificates.pdf"
+              href="./certificates/infosys-springboard-certificates.pdf"
               download="Santhosh_Kumar_R_13_Infosys_Certificates.pdf"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-slate-950 bg-gradient-to-r from-cyan-400 to-sky-400 hover:from-cyan-300 hover:to-sky-300 transition-all shadow-md shadow-cyan-500/20 shrink-0"
             >

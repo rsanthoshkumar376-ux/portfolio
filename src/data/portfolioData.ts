@@ -20,6 +20,8 @@ export const personalInfo = {
   linkedIn: "https://www.linkedin.com/in/santhosh-kumar-r-1892553b4/",
   github: "https://github.com/santhoshkumarr376",
   githubUsername: "santhoshkumarr376",
+  githubReposUsername: "rsanthoshkumar376-ux",
+  githubReposUrl: "https://github.com/rsanthoshkumar376-ux",
   location: "Chennai, Tamil Nadu, India",
   experienceStatus: "Fresher – Actively seeking internships & junior developer roles",
   careerObjective:
@@ -28,8 +30,8 @@ export const personalInfo = {
   
   // NOTE: Place your custom profile image in `/public/images/profile.jpg`
   // The website will automatically use it, or fallback to the sleek interactive avatar below.
-  avatarPlaceholder: "/images/profile.jpg",
-  resumePath: "/resume-santhosh-kumar.pdf",
+  avatarPlaceholder: "./images/profile.jpg",
+  resumePath: "./resume-santhosh-kumar.pdf",
 };
 
 export const aboutData = {
@@ -147,9 +149,8 @@ export const featuredProjects: Project[] = [
       "Worker field task allocation and status updates"
     ],
     techStack: ["React", "TypeScript", "Node.js", "MySQL", "Google Gemini API", "Tailwind CSS"],
-    image: "/images/mrs-solar-preview.png",
-    githubUrl: "https://github.com/santhoshkumarr376",
-    liveDemoUrl: "https://github.com/santhoshkumarr376",
+    image: "./images/mrs-solar-preview.png",
+    githubUrl: "https://github.com/rsanthoshkumar376-ux/mrs-solar",
     highlights: [
       "Flagship capstone project with multi-role enterprise architecture",
       "Custom Net-Metering logic tailored for EB grid export",
@@ -176,8 +177,7 @@ export const featuredProjects: Project[] = [
       "Institutional Verification Concepts: Trust score and sanitation compliance verification."
     ],
     techStack: ["React", "JavaScript", "Node.js", "SQL", "Tailwind CSS"],
-    image: "/images/nourish-network-preview.png",
-    githubUrl: "https://github.com/santhoshkumarr376",
+    image: "./images/nourish-network-preview.png",
     highlights: [
       "Targeted at UN Sustainable Development Goal #2: Zero Hunger",
       "Geo-proximity allocation concept to minimize logistics transit time",
@@ -204,8 +204,9 @@ export const featuredProjects: Project[] = [
       "Evidence-Linked Findings: Audit trails linking every validation flag directly to specific clauses."
     ],
     techStack: ["Python", "FastAPI / Node.js", "React", "AI / Document OCR Concepts", "SQL"],
-    image: "/images/aicte-validation-preview.png",
-    githubUrl: "https://github.com/santhoshkumarr376",
+    image: "./images/aicte-validation-preview.png",
+    githubUrl: "https://github.com/rsanthoshkumar376-ux/ai-verify-db",
+    liveDemoUrl: "https://ai-verify-db.vercel.app",
     highlights: [
       "Engineered for Smart India Hackathon institutional compliance challenge",
       "Transparent audit trail showing rationale behind validation determinations",
@@ -248,7 +249,7 @@ export const certificationsData: Certificate[] = [
     date: "May 23, 2026",
     credentialId: "INF-SB-DS-01",
     verificationLink: "https://verify.onwingspan.com",
-    certificateFile: "/certificates/cert-01.pdf",
+    certificateFile: "./certificates/cert-01.pdf",
     skillsLearned: ["Data Science Foundations", "Statistical Analysis", "Data Manipulation", "Exploratory Data Analysis"]
   },
   {
@@ -258,7 +259,7 @@ export const certificationsData: Certificate[] = [
     date: "May 24, 2026",
     credentialId: "INF-SB-DL-02",
     verificationLink: "https://verify.onwingspan.com",
-    certificateFile: "/certificates/cert-02.pdf",
+    certificateFile: "./certificates/cert-02.pdf",
     skillsLearned: ["Neural Networks", "Backpropagation", "Deep Learning Architectures", "Model Optimization"]
   },
   {
@@ -268,7 +269,7 @@ export const certificationsData: Certificate[] = [
     date: "May 23, 2026",
     credentialId: "INF-SB-NLP-03",
     verificationLink: "https://verify.onwingspan.com",
-    certificateFile: "/certificates/cert-03.pdf",
+    certificateFile: "./certificates/cert-03.pdf",
     skillsLearned: ["Text Preprocessing", "Tokenization & Lemmatization", "Sentiment Analysis", "NLP Modeling"]
   },
   {
@@ -278,7 +279,7 @@ export const certificationsData: Certificate[] = [
     date: "May 24, 2026",
     credentialId: "INF-SB-RPA-04",
     verificationLink: "https://verify.onwingspan.com",
-    certificateFile: "/certificates/cert-04.pdf",
+    certificateFile: "./certificates/cert-04.pdf",
     skillsLearned: ["RPA Concepts", "Workflow Automation", "Bot Architecture", "Process Optimization"]
   },
   {
@@ -288,7 +289,7 @@ export const certificationsData: Certificate[] = [
     date: "May 24, 2026",
     credentialId: "INF-SB-GPT3-05",
     verificationLink: "https://verify.onwingspan.com",
-    certificateFile: "/certificates/cert-05.pdf",
+    certificateFile: "./certificates/cert-05.pdf",
     skillsLearned: ["GPT-3 APIs", "Prompt Design", "Generative AI Integration", "Embeddings & Completions"]
   },
   {
@@ -298,7 +299,7 @@ export const certificationsData: Certificate[] = [
     date: "May 24, 2026",
     credentialId: "INF-SB-DLD-06",
     verificationLink: "https://verify.onwingspan.com",
-    certificateFile: "/certificates/cert-06.pdf",
+    certificateFile: "./certificates/cert-06.pdf",
     skillsLearned: ["Production Deep Learning", "Frameworks & Tensors", "Computer Vision & Sequences", "Inference Pipelines"]
   },
   {
@@ -308,7 +309,7 @@ export const certificationsData: Certificate[] = [
     date: "May 24, 2026",
     credentialId: "INF-SB-SCRUM-07",
     verificationLink: "https://verify.onwingspan.com",
-    certificateFile: "/certificates/cert-07.pdf",
+    certificateFile: "./certificates/cert-07.pdf",
     skillsLearned: ["Agile Ceremonies", "Sprint Planning", "Scrum Framework", "Cross-Functional Collaboration"]
   },
   {
@@ -318,7 +319,7 @@ export const certificationsData: Certificate[] = [
     date: "May 24, 2026",
     credentialId: "INF-SB-GEN-08",
     verificationLink: "https://verify.onwingspan.com",
-    certificateFile: "/certificates/cert-08.pdf",
+    certificateFile: "./certificates/cert-08.pdf",
     skillsLearned: ["Generative AI Architecture", "Diffusion & Transformers", "Fine-Tuning Concepts", "API Orchestration"]
   },
   {
@@ -328,7 +329,7 @@ export const certificationsData: Certificate[] = [
     date: "May 24, 2026",
     credentialId: "INF-SB-AI-09",
     verificationLink: "https://verify.onwingspan.com",
-    certificateFile: "/certificates/cert-09.pdf",
+    certificateFile: "./certificates/cert-09.pdf",
     skillsLearned: ["Core AI Algorithms", "Search Strategies", "Knowledge Representation", "Automated Reasoning"]
   },
   {
@@ -338,7 +339,7 @@ export const certificationsData: Certificate[] = [
     date: "May 24, 2026",
     credentialId: "INF-SB-PROMPT-10",
     verificationLink: "https://verify.onwingspan.com",
-    certificateFile: "/certificates/cert-10.pdf",
+    certificateFile: "./certificates/cert-10.pdf",
     skillsLearned: ["Few-Shot Prompting", "Chain-of-Thought (CoT)", "Role-Based Instructions", "Hallucination Mitigation"]
   },
   {
@@ -348,7 +349,7 @@ export const certificationsData: Certificate[] = [
     date: "May 24, 2026",
     credentialId: "INF-SB-GENAI-11",
     verificationLink: "https://verify.onwingspan.com",
-    certificateFile: "/certificates/cert-11.pdf",
+    certificateFile: "./certificates/cert-11.pdf",
     skillsLearned: ["Enterprise GenAI Strategy", "Multi-modal AI", "LLM Tool Calling", "Ethical AI Principles"]
   },
   {
@@ -358,7 +359,7 @@ export const certificationsData: Certificate[] = [
     date: "May 24, 2026",
     credentialId: "INF-SB-INTROAI-12",
     verificationLink: "https://verify.onwingspan.com",
-    certificateFile: "/certificates/cert-12.pdf",
+    certificateFile: "./certificates/cert-12.pdf",
     skillsLearned: ["AI History & Taxonomy", "Symbolic AI vs ML", "Agent Architectures", "Intelligent Systems"]
   },
   {
@@ -368,7 +369,7 @@ export const certificationsData: Certificate[] = [
     date: "May 24, 2026",
     credentialId: "INF-SB-CV-13",
     verificationLink: "https://verify.onwingspan.com",
-    certificateFile: "/certificates/cert-13.pdf",
+    certificateFile: "./certificates/cert-13.pdf",
     skillsLearned: ["Image Processing", "Feature Extraction", "Convolutional Neural Networks", "Object Detection Basics"]
   }
 ];
@@ -447,36 +448,39 @@ export const fallbackGithubRepos = [
     id: 1,
     name: "mrs-solar",
     description: "Flagship clean-energy tracking & solar loan management platform for rooftop solar installations (Grid-tied TNEB system).",
-    html_url: "https://github.com/santhoshkumarr376",
-    language: "TypeScript",
-    stargazers_count: 5,
-    forks_count: 1,
+    html_url: "https://github.com/rsanthoshkumar376-ux/mrs-solar",
+    homepage: null,
+    language: "JavaScript",
+    stargazers_count: 0,
+    forks_count: 0,
     updated_at: "2026-11-18T12:00:00Z",
-    topics: ["react", "typescript", "solar-energy", "grid-tied", "gemini-api"],
+    topics: ["react", "nodejs", "solar-energy", "grid-tied", "gemini-api"],
     fork: false
   },
   {
     id: 2,
-    name: "ai-verify-compliance",
+    name: "ai-verify-db",
     description: "Intelligent institutional application and document scrutiny platform with anomaly detection (SIH Prototype).",
-    html_url: "https://github.com/santhoshkumarr376",
-    language: "Python",
-    stargazers_count: 3,
+    html_url: "https://github.com/rsanthoshkumar376-ux/ai-verify-db",
+    homepage: "https://ai-verify-db.vercel.app",
+    language: "TypeScript",
+    stargazers_count: 0,
     forks_count: 0,
     updated_at: "2026-10-24T18:00:00Z",
-    topics: ["fastapi", "document-analysis", "python", "compliance-engine"],
+    topics: ["fastapi", "react", "typescript", "compliance-engine"],
     fork: false
   },
   {
     id: 3,
-    name: "nourish-network",
-    description: "Surplus food allocation ecosystem connecting restaurants, farmers, and relief NGOs in real time.",
-    html_url: "https://github.com/santhoshkumarr376",
-    language: "JavaScript",
-    stargazers_count: 2,
+    name: "portfolio",
+    description: "Santhosh Kumar R. - Personal developer portfolio built with React, TypeScript, and Tailwind CSS.",
+    html_url: "https://github.com/rsanthoshkumar376-ux/portfolio",
+    homepage: "https://rsanthoshkumar376-ux.github.io/portfolio/",
+    language: "TypeScript",
+    stargazers_count: 0,
     forks_count: 0,
-    updated_at: "2026-09-15T15:30:00Z",
-    topics: ["food-waste", "fullstack", "react", "social-good"],
+    updated_at: "2026-11-20T10:00:00Z",
+    topics: ["react", "typescript", "tailwindcss", "portfolio"],
     fork: false
   }
 ];

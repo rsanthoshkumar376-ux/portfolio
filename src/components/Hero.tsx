@@ -21,6 +21,10 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onOpenResume, onOpenPhotoModal, customPhotoUrl }) => {
   const [photoError, setPhotoError] = useState(false);
+
+  useEffect(() => {
+    setPhotoError(false);
+  }, [customPhotoUrl]);
   
   // Rotating animated titles
   const titles = [

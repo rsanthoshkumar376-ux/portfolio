@@ -6,6 +6,7 @@ import {
   CheckCircle2, 
   Bot, 
   ArrowRight,
+  ExternalLink,
   SunMedium,
   Grid,
   ShieldCheck,
@@ -65,7 +66,7 @@ export const Projects: React.FC = () => {
         {/* =========================================================================
             FLAGSHIP SPOTLIGHT CARD: MRS SOLAR
            ========================================================================= */}
-        {featuredProjects.filter(p => p.flagship).map((solarProject) => (
+        {filteredProjects.filter(p => p.flagship).map((solarProject) => (
           <div
             key={solarProject.id}
             className="mb-14 rounded-3xl glass-card border-2 border-cyan-500/40 p-6 sm:p-8 lg:p-10 shadow-2xl relative overflow-hidden group"
@@ -369,6 +370,18 @@ export const Projects: React.FC = () => {
                 </button>
 
                 <div className="flex items-center gap-2">
+                  {project.liveDemoUrl && (
+                    <a
+                      href={project.liveDemoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-950 bg-cyan-400 hover:bg-cyan-300 transition-colors"
+                      title="Open Live Demo"
+                    >
+                      <span>Live Demo</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                   {project.githubUrl && (
                     <a
                       href={project.githubUrl}

@@ -3,11 +3,19 @@ import {
   ExternalLink, 
   Star, 
   GitFork, 
-  FolderGit2
+  FolderGit2,
+  Globe
 } from 'lucide-react';
 import { fallbackGithubRepos, personalInfo } from '../data/portfolioData';
 import type { GitHubRepo } from '../types/portfolio';
 import { GitHubIcon } from './Icons';
+
+const VERIFIED_LIVE_HOMEPAGES = new Set([
+  'ai-verify-db',
+  'portfolio',
+  'dear-day',
+  'lifeguard',
+]);
 
 export const GitHubSection: React.FC = () => {
   const [repos, setRepos] = useState<GitHubRepo[]>([]);
@@ -20,7 +28,7 @@ export const GitHubSection: React.FC = () => {
 
       try {
         const response = await fetch(
-          `https://api.github.com/users/${personalInfo.githubUsername}/repos?sort=updated&per_page=6`
+          `https://api.github.com/users/${personalInfo.githubReposUsername}/repos?sort=updated&per_page=10`
         );
 
         if (!response.ok) {
@@ -28,12 +36,14 @@ export const GitHubSection: React.FC = () => {
         }
 
         const data: GitHubRepo[] = await response.json();
+        const ownRepos = Array.isArray(data)
+          ? data.filter((repo) => !repo.fork).slice(0, 6)
+          : [];
 
-        if (Array.isArray(data) && data.length > 0) {
-          setRepos(data);
+        if (ownRepos.length > 0) {
+          setRepos(ownRepos);
           setIsUsingFallback(false);
         } else {
-          // If the profile has 0 public repos yet, use verified project repositories
           setRepos(fallbackGithubRepos as unknown as GitHubRepo[]);
           setIsUsingFallback(true);
         }
@@ -66,6 +76,16 @@ export const GitHubSection: React.FC = () => {
     }
   };
 
+  const getLiveHomepageUrl = (repo: GitHubRepo): string | null => {
+    if (!repo.homepage || !repo.homepage.startsWith('http')) {
+      return null;
+    }
+    if (!VERIFIED_LIVE_HOMEPAGES.has(repo.name)) {
+      return null;
+    }
+    return repo.homepage;
+  };
+
   return (
     <section id="github" className="py-20 lg:py-28 relative z-10 border-t border-cyan-500/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -82,18 +102,18 @@ export const GitHubSection: React.FC = () => {
           <p className="text-sm sm:text-base text-slate-300 dark:text-slate-300 light:text-slate-600">
             Real-time synchronization with{' '}
             <a
-              href={personalInfo.github}
+              href={personalInfo.githubReposUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="text-cyan-400 hover:underline font-mono"
             >
-              github.com/{personalInfo.githubUsername}
+              github.com/{personalInfo.githubReposUsername}
             </a>
           </p>
         </div>
 
         {/* Live Status Indicator Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 mb-8 max-w-5xl mx-auto text-xs font-mono text-slate-400">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 mb-8 max-w-6xl mx-auto text-xs font-mono text-slate-400">
           <div className="flex items-center gap-2">
             <span className="relative flex h-2 w-2">
               <span className={`animate-ping absolute inline-flex h-full w-full rounded-full ${isUsingFallback ? 'bg-amber-400' : 'bg-emerald-400'} opacity-75`} />
@@ -101,20 +121,31 @@ export const GitHubSection: React.FC = () => {
             </span>
             <span>
               {isUsingFallback
-                ? 'Source: Primary Project Repositories (Verified)'
+                ? 'Source: Verified Project Repositories (Offline Fallback)'
                 : 'Source: Live GitHub API Feed'}
             </span>
           </div>
 
-          <a
-            href={personalInfo.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-cyan-400 hover:text-cyan-300 transition-colors font-semibold"
-          >
-            <span>Visit @{personalInfo.githubUsername}</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
+          <div className="flex items-center gap-4">
+            <a
+              href={personalInfo.githubReposUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-cyan-400 hover:text-cyan-300 transition-colors font-semibold"
+            >
+              <span>Visit @{personalInfo.githubReposUsername}</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href={personalInfo.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-slate-400 hover:text-slate-200 transition-colors"
+            >
+              <span>@{personalInfo.githubUsername}</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          </div>
         </div>
 
         {/* Repositories Grid */}
@@ -130,56 +161,83 @@ export const GitHubSection: React.FC = () => {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-            {repos.map((repo) => (
-              <a
-                key={repo.name}
-                href={repo.html_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="glass-card rounded-3xl p-6 border border-slate-800 hover:border-cyan-500/40 transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1 shadow-lg"
-              >
-                <div className="space-y-3">
-                  
-                  {/* Top Bar */}
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <FolderGit2 className="w-4 h-4 text-cyan-400" />
-                      <h3 className="text-sm sm:text-base font-bold text-white group-hover:text-cyan-300 transition-colors">
-                        {repo.name}
-                      </h3>
+            {repos.map((repo) => {
+              const liveUrl = getLiveHomepageUrl(repo);
+              return (
+                <div
+                  key={repo.name}
+                  className="glass-card rounded-3xl p-6 border border-slate-800 hover:border-cyan-500/40 transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1 shadow-lg"
+                >
+                  <div className="space-y-3">
+                    {/* Top Bar */}
+                    <div className="flex items-center justify-between gap-2">
+                      <a
+                        href={repo.html_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 min-w-0 hover:text-cyan-300 transition-colors"
+                      >
+                        <FolderGit2 className="w-4 h-4 text-cyan-400 shrink-0" />
+                        <h3 className="text-sm sm:text-base font-bold text-white group-hover:text-cyan-300 transition-colors truncate">
+                          {repo.name}
+                        </h3>
+                      </a>
+
+                      <div className="flex items-center gap-3 text-xs font-mono text-slate-400 shrink-0">
+                        <span className="flex items-center gap-1" title="Stars">
+                          <Star className="w-3.5 h-3.5" />
+                          {repo.stargazers_count}
+                        </span>
+                        <span className="flex items-center gap-1" title="Forks">
+                          <GitFork className="w-3.5 h-3.5" />
+                          {repo.forks_count}
+                        </span>
+                      </div>
                     </div>
-                    <ExternalLink className="w-3.5 h-3.5 text-slate-500 group-hover:text-cyan-400 transition-colors" />
+
+                    {/* Description */}
+                    <p className="text-xs text-slate-300 line-clamp-3 leading-relaxed">
+                      {repo.description || `Source code repository for ${repo.name} by Santhosh Kumar R.`}
+                    </p>
                   </div>
 
-                  {/* Description */}
-                  <p className="text-xs text-slate-300 line-clamp-3 leading-relaxed">
-                    {repo.description || 'Public repository by Santhosh Kumar R.'}
-                  </p>
-                </div>
+                  {/* Footer Language & Direct Action Links */}
+                  <div className="pt-4 mt-4 border-t border-slate-800/80 flex items-center justify-between gap-2 text-xs font-mono">
+                    {repo.language ? (
+                      <span className="flex items-center gap-1.5 text-slate-400">
+                        <span className={`w-2.5 h-2.5 rounded-full ${getLanguageColor(repo.language)}`} />
+                        <span className="text-slate-300">{repo.language}</span>
+                      </span>
+                    ) : (
+                      <span className="text-slate-500">Repository</span>
+                    )}
 
-                {/* Footer Metrics */}
-                <div className="pt-4 mt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
-                  {repo.language && (
-                    <span className="flex items-center gap-1.5">
-                      <span className={`w-2.5 h-2.5 rounded-full ${getLanguageColor(repo.language)}`} />
-                      <span className="text-slate-300">{repo.language}</span>
-                    </span>
-                  )}
-
-                  <div className="flex items-center gap-3">
-                    <span className="flex items-center gap-1 hover:text-amber-400 transition-colors">
-                      <Star className="w-3.5 h-3.5" />
-                      {repo.stargazers_count}
-                    </span>
-                    <span className="flex items-center gap-1 hover:text-cyan-400 transition-colors">
-                      <GitFork className="w-3.5 h-3.5" />
-                      {repo.forks_count}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      {liveUrl && (
+                        <a
+                          href={liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold transition-colors"
+                        >
+                          <Globe className="w-3 h-3" />
+                          <span>Live</span>
+                        </a>
+                      )}
+                      <a
+                        href={repo.html_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-cyan-950 border border-slate-800 hover:border-cyan-500/40 text-cyan-300 text-[11px] font-semibold transition-colors"
+                      >
+                        <span>Code</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </div>
                   </div>
                 </div>
-
-              </a>
-            ))}
+              );
+            })}
           </div>
         )}
 

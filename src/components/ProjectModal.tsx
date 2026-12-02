@@ -8,6 +8,7 @@ import {
   Server,
   Database,
   Cpu,
+  ExternalLink,
   TrendingDown
 } from 'lucide-react';
 import type { Project } from '../types/portfolio';
@@ -275,6 +276,17 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           </div>
 
           <div className="flex items-center gap-3">
+            {project.liveDemoUrl && (
+              <a
+                href={project.liveDemoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-cyan-300 bg-cyan-950/80 hover:bg-cyan-900 border border-cyan-500/40 transition-colors"
+              >
+                <span>Live Demo</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            )}
             {project.githubUrl && (
               <a
                 href={project.githubUrl}
