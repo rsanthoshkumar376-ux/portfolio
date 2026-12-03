@@ -16,7 +16,9 @@ import {
   Mail, 
   ArrowRight,
   Zap,
-  Code2
+  Code2,
+  BookOpen,
+  Terminal
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { personalInfo } from '../data/portfolioData';
@@ -135,6 +137,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       keywords: ['skills', 'python', 'java', 'sql', 'react', 'node', 'gemini', 'mysql']
     },
     {
+      id: 'nav-cs-cli',
+      category: 'Navigation',
+      title: 'Go to CS Foundations & Developer Terminal',
+      subtitle: 'Interactive CLI & core data structures',
+      icon: <Terminal className="w-4 h-4 text-emerald-400" />,
+      action: () => navigateTo('cs-foundations'),
+      keywords: ['terminal', 'cli', 'dsa', 'cs', 'algorithms', 'oop']
+    },
+    {
       id: 'nav-projects',
       category: 'Navigation',
       title: 'Go to Featured Projects',
@@ -142,6 +153,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       icon: <Zap className="w-4 h-4 text-amber-400" />,
       action: () => navigateTo('projects'),
       keywords: ['projects', 'mrs solar', 'nourish', 'aicte', 'code']
+    },
+    {
+      id: 'nav-insights',
+      category: 'Navigation',
+      title: 'Go to Engineering Insights',
+      subtitle: 'Technical case studies & architecture notes',
+      icon: <BookOpen className="w-4 h-4 text-cyan-300" />,
+      action: () => navigateTo('insights'),
+      keywords: ['insights', 'blog', 'articles', 'case study', 'writing']
     },
     {
       id: 'nav-education',

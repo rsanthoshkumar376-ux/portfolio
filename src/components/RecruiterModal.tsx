@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { 
   X, 
   Sparkles, 
@@ -27,11 +27,28 @@ export const RecruiterModal: React.FC<RecruiterModalProps> = ({
   onOpenResume,
   onOpenProjects
 }) => {
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl glass-panel rounded-3xl border border-cyan-500/40 shadow-2xl p-6 sm:p-8 space-y-6 bg-[#060A17]/95 my-6 text-slate-100">
+    <div
+      role="dialog"
+      aria-modal="true"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200"
+      onClick={onClose}
+    >
+      <div
+        className="relative w-full max-w-2xl glass-panel rounded-3xl border border-cyan-500/40 shadow-2xl p-6 sm:p-8 space-y-6 bg-[#060A17]/95 my-6 text-slate-100"
+        onClick={(e) => e.stopPropagation()}
+      >
         
         {/* Header Bar */}
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-800">

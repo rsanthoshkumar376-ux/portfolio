@@ -1,4 +1,13 @@
-import type { Certificate, EducationItem, HackathonItem, Project, SkillCategory, CareerOpportunity } from '../types/portfolio';
+import type {
+  Certificate,
+  EducationItem,
+  HackathonItem,
+  Project,
+  SkillCategory,
+  CareerOpportunity,
+  EngineeringArticle,
+  CsFoundationTopic,
+} from '../types/portfolio';
 
 /**
  * ============================================================================
@@ -482,5 +491,114 @@ export const fallbackGithubRepos = [
     updated_at: "2026-11-20T10:00:00Z",
     topics: ["react", "typescript", "tailwindcss", "portfolio"],
     fork: false
+  }
+];
+
+export const engineeringArticlesData: EngineeringArticle[] = [
+  {
+    id: "grid-tied-solar-architecture",
+    title: "Grid-Tied vs. Battery Storage: Software & Economic Design for TNEB Rooftop Solar",
+    category: "System Architecture",
+    readTime: "4 min read",
+    date: "November 2026",
+    summary:
+      "Why MRS SOLAR strictly models a 100% grid-tied architecture exporting directly to the TNEB electrical grid, eliminating battery overhead while tracking bi-directional net metering.",
+    keyTakeaways: [
+      "Removing battery banks lowers initial rooftop solar setup cost by roughly 40–50%.",
+      "Eliminates 4–6 year chemical battery replacement cycles across a 25-year panel life.",
+      "Software models import vs. export kWh directly against TNEB net-metering tariff slabs."
+    ],
+    sections: [
+      {
+        heading: "1. Problem Context in Residential Solar Adoption",
+        body: "Many homeowners hesitate to adopt rooftop solar because hybrid or off-grid installations bundle expensive lithium or tubular lead-acid battery banks. In urban and semi-urban Tamil Nadu regions served reliably by the TNEB grid, storing DC electricity locally adds heavy capital cost, periodic maintenance, and energy conversion losses."
+      },
+      {
+        heading: "2. Direct Grid Export & Net-Metering Software Model",
+        body: "In MRS SOLAR, the entire tracking and TNEB billing integration module is built strictly around an On-Grid String Inverter flowing through a bi-directional net meter directly into the utility grid. Daytime surplus kWh units exported to TNEB are logged as credit offsets against evening grid consumption—no battery state-of-charge or backup discharge curves exist anywhere in the data schema."
+      },
+      {
+        heading: "3. Multi-Role Operational Impact",
+        body: "By standardizing on grid-tied workflows, Customer, Manager, Worker, and Owner portals stay synchronized around one clean pipeline: site feasibility, EB net-meter approval milestones, loan installment ledgers, and live generation vs. bill reduction analytics."
+      }
+    ],
+    tags: ["MRS SOLAR", "TNEB Net Metering", "Clean Energy", "MySQL"]
+  },
+  {
+    id: "gemini-api-enterprise-portals",
+    title: "Integrating Google Gemini API for Role-Scoped Solar Customer Support",
+    category: "Applied AI",
+    readTime: "3 min read",
+    date: "November 2026",
+    summary:
+      "Lessons learned embedding a domain-grounded conversational assistant inside MRS SOLAR to answer tariff, loan status, and grid-export questions without hallucinating battery features.",
+    keyTakeaways: [
+      "System instructions enforce domain guardrails (strictly grid-tied, zero battery storage claims).",
+      "Routine FAQ resolution reduces manual ticket escalations to human site managers.",
+      "Seamless handoff lets customers escalate complex site issues straight to the Manager Portal."
+    ],
+    sections: [
+      {
+        heading: "1. Grounding LLM Responses in Real Business Constraints",
+        body: "General-purpose chatbots frequently give generic advice—for instance, telling solar customers to check their inverter battery bank. Because MRS SOLAR excludes batteries entirely, system prompts inject strict domain boundaries alongside structured context about TNEB net metering and loan milestone stages."
+      },
+      {
+        heading: "2. Escalation Workflow: AI First, Human Manager Second",
+        body: "AI support works best when paired with clear escalation boundaries. Routine inquiries about kWh generation reading or EMI due schedules are handled instantaneously via the Gemini API, while installation defects or EB inspection delays create a tracked CRM ticket routed to the assigned Worker and Manager."
+      }
+    ],
+    tags: ["Google Gemini API", "Prompt Engineering", "AI Integration", "React"]
+  },
+  {
+    id: "evidence-linked-compliance-validation",
+    title: "Designing Evidence-Linked Compliance Engines for Institutional Scrutiny",
+    category: "Hackathon Engineering",
+    readTime: "4 min read",
+    date: "October 2026",
+    summary:
+      "Architectural takeaways from building an intelligent validation workflow for Smart India Hackathon—pairing rule heuristics and anomaly checks with human-in-the-loop audit trails.",
+    keyTakeaways: [
+      "Never automate final approval blindly; surface anomaly flags linked directly to source evidence.",
+      "Separate deterministic regulatory threshold rules from AI document extraction layers.",
+      "Maintain immutable reviewer audit trails for accountability in public-sector workflows."
+    ],
+    sections: [
+      {
+        heading: "1. Why Black-Box Scoring Fails Compliance Reviewers",
+        body: "When evaluating institutional dossiers (faculty ratios, built-up area, lab equipment disclosures), human reviewers cannot act on an opaque pass/fail score. Every flagged discrepancy must point directly to the submitted document section and the specific regulatory clause violated."
+      },
+      {
+        heading: "2. Layered Pipeline Architecture",
+        body: "Our Smart India Hackathon prototype separates document parsing from deterministic validation rules in Python/FastAPI, while surfacing cross-document mismatches (such as conflicting land or faculty counts) inside a React reviewer queue with clear approve, reject, or clarify actions."
+      }
+    ],
+    tags: ["Smart India Hackathon", "Python", "Anomaly Detection", "System Design"]
+  }
+];
+
+export const csFoundationsData: CsFoundationTopic[] = [
+  {
+    title: "Data Structures & Algorithms",
+    languageFocus: "Python & Java",
+    concepts: ["Arrays & Two-Pointers", "Hash Maps & Sets", "Stacks, Queues & Linked Lists", "Trees & Graph Traversal (BFS/DFS)"],
+    application: "Writing predictable O(n) / O(n log n) data transformations and search filters."
+  },
+  {
+    title: "Object-Oriented Design",
+    languageFocus: "Java & TypeScript",
+    concepts: ["Encapsulation & Modularity", "Interfaces & Composition", "Role-Based Access Boundaries", "Clean Error Handling"],
+    application: "Structuring multi-role modules cleanly across Customer, Manager, Worker, and Owner views."
+  },
+  {
+    title: "Relational Databases & SQL",
+    languageFocus: "MySQL & SQL",
+    concepts: ["3NF Schema Normalization", "Primary & Foreign Key Constraints", "Multi-Table Joins & Aggregations", "ACID Transaction Integrity"],
+    application: "Modeling solar loan ledgers, daily energy readings, and CRM service tickets safely."
+  },
+  {
+    title: "Applied AI & Prompt Engineering",
+    languageFocus: "Google Gemini API & Python",
+    concepts: ["System Instruction Guardrails", "Structured JSON Outputs", "NLP Preprocessing Concepts", "Computer Vision Basics"],
+    application: "Connecting generative AI APIs reliably into practical software products."
   }
 ];

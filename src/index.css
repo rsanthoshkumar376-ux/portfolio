@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant light (&:where(.light, .light *));
 
 @layer base {
   :root {
@@ -14,9 +15,9 @@
 
   .light {
     --bg-primary: #F8FAFC;
-    --bg-secondary: #F1F5F9;
-    --bg-card: rgba(255, 255, 255, 0.85);
-    --border-color: rgba(148, 163, 184, 0.25);
+    --bg-secondary: #EFF6FF;
+    --bg-card: rgba(255, 255, 255, 0.9);
+    --border-color: rgba(148, 163, 184, 0.3);
     --text-primary: #0F172A;
     --text-secondary: #475569;
     --accent-blue: #1D4ED8;
@@ -49,7 +50,7 @@
 }
 
 .light ::-webkit-scrollbar-track {
-  background: #F1F5F9;
+  background: #E2E8F0;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -70,8 +71,8 @@
 }
 
 .light .glass-panel {
-  background: rgba(255, 255, 255, 0.75);
-  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.35);
 }
 
 .glass-card {
@@ -83,13 +84,125 @@
 }
 
 .light .glass-card {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(241, 245, 249, 0.8) 100%);
-  border: 1px solid rgba(203, 213, 225, 0.8);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(241, 245, 249, 0.92) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.12);
 }
 
 .glass-card:hover {
   border-color: rgba(0, 242, 254, 0.35);
   box-shadow: 0 10px 30px -10px rgba(0, 242, 254, 0.15);
+}
+
+.light .glass-card:hover {
+  border-color: rgba(2, 132, 199, 0.45);
+  box-shadow: 0 12px 30px -12px rgba(2, 132, 199, 0.18);
+}
+
+/* Light Theme High-Contrast Overrides (preserves dark modals & primary CTA buttons) */
+.light main,
+.light header,
+.light footer {
+  color: #0F172A;
+}
+
+.light main h1,
+.light main h2,
+.light main h3,
+.light main h4 {
+  color: #0F172A;
+}
+
+.light main .text-slate-100,
+.light main .text-slate-200,
+.light main .text-slate-300,
+.light header .text-slate-100,
+.light header .text-slate-200,
+.light header .text-slate-300 {
+  color: #1E293B;
+}
+
+.light main .text-slate-400,
+.light main .text-slate-500 {
+  color: #475569;
+}
+
+.light main .text-cyan-400,
+.light main .text-cyan-300 {
+  color: #0369A1;
+}
+
+.light main .text-emerald-300,
+.light main .text-emerald-400 {
+  color: #047857;
+}
+
+.light main .text-amber-300 {
+  color: #B45309;
+}
+
+.light main .bg-slate-900\/60,
+.light main .bg-slate-900\/80,
+.light main .bg-slate-900\/90,
+.light main .bg-slate-900,
+.light main .bg-slate-950\/80,
+.light main .bg-cyan-950\/50,
+.light main .bg-cyan-950\/60,
+.light main .bg-cyan-950\/70,
+.light main .bg-cyan-950\/80,
+.light main .bg-cyan-950 {
+  background-color: rgba(241, 245, 249, 0.92);
+  border-color: rgba(148, 163, 184, 0.4);
+}
+
+.light main input,
+.light main textarea {
+  background-color: #FFFFFF;
+  color: #0F172A;
+  border-color: rgba(148, 163, 184, 0.6);
+}
+
+.light footer {
+  background-color: #E2E8F0;
+  color: #1E293B;
+}
+
+.light footer h3,
+.light footer .text-white {
+  color: #0F172A;
+}
+
+.light footer .text-slate-400,
+.light footer .text-slate-500 {
+  color: #475569;
+}
+
+/* Keep Developer Terminal dark in both themes for authentic CLI contrast */
+.light #cs-foundations .bg-\[\#040711\],
+.light #cs-foundations .bg-\[\#040711\] * {
+  color: revert-layer;
+}
+
+.light #cs-foundations .bg-\[\#040711\] {
+  background-color: #040711;
+  color: #E2E8F0;
+}
+
+.light #cs-foundations .bg-\[\#040711\] .text-slate-300 {
+  color: #CBD5E1;
+}
+
+.light #cs-foundations .bg-\[\#040711\] .text-cyan-300 {
+  color: #67E8F9;
+}
+
+.light #cs-foundations .bg-\[\#040711\] .text-emerald-400 {
+  color: #34D399;
+}
+
+.light #cs-foundations .bg-\[\#040711\] input {
+  background-color: transparent;
+  color: #F8FAFC;
 }
 
 /* Subtle Glowing Accents */
@@ -104,6 +217,12 @@
 /* Text Gradients */
 .text-gradient-cyan {
   background: linear-gradient(135deg, #00F2FE 0%, #38BDF8 50%, #3B82F6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.light .text-gradient-cyan {
+  background: linear-gradient(135deg, #0284C7 0%, #2563EB 60%, #1D4ED8 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }

@@ -87,3 +87,25 @@ export interface CareerOpportunity {
   description: string;
   icon: string;
 }
+
+export interface EngineeringArticle {
+  id: string;
+  title: string;
+  category: string;
+  readTime: string;
+  date: string;
+  summary: string;
+  keyTakeaways: string[];
+  sections: Array<{
+    heading: string;
+    body: string;
+  }>;
+  tags: string[];
+}
+
+export interface CsFoundationTopic {
+  title: string;
+  languageFocus: string;
+  concepts: string[];
+  application: string;
+}

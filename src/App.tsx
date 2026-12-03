@@ -1,11 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
 import { BackgroundCanvas } from './components/BackgroundCanvas';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { Skills } from './components/Skills';
+import { DeveloperTerminal } from './components/DeveloperTerminal';
 import { Projects } from './components/Projects';
+import { EngineeringInsights } from './components/EngineeringInsights';
 import { Education } from './components/Education';
 import { Certifications } from './components/Certifications';
 import { Hackathons } from './components/Hackathons';
@@ -13,13 +15,27 @@ import { ExploringOpportunities } from './components/ExploringOpportunities';
 import { GitHubSection } from './components/GitHubSection';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
-import { ResumeModal } from './components/ResumeModal';
-import { PhotoUploadModal } from './components/PhotoUploadModal';
-import { RecruiterModal } from './components/RecruiterModal';
-import { CommandPalette } from './components/CommandPalette';
-import { AIAssistantWidget } from './components/AIAssistantWidget';
 import { NotFound } from './components/NotFound';
+import { Reveal } from './components/Reveal';
 import { personalInfo } from './data/portfolioData';
+
+const ResumeModal = lazy(() =>
+  import('./components/ResumeModal').then((m) => ({ default: m.ResumeModal }))
+);
+const PhotoUploadModal = lazy(() =>
+  import('./components/PhotoUploadModal').then((m) => ({ default: m.PhotoUploadModal }))
+);
+const RecruiterModal = lazy(() =>
+  import('./components/RecruiterModal').then((m) => ({ default: m.RecruiterModal }))
+);
+const CommandPalette = lazy(() =>
+  import('./components/CommandPalette').then((m) => ({ default: m.CommandPalette }))
+);
+const AIAssistantWidget = lazy(() =>
+  import('./components/AIAssistantWidget').then((m) => ({ default: m.AIAssistantWidget }))
+);
+
+const VALID_ROOT_PATHS = new Set(['/', '', '/index.html', '/portfolio', '/portfolio/', '/portfolio/index.html']);
 
 export const AppContent: React.FC = () => {
   const [loading, setLoading] = useState(true);
@@ -28,16 +44,12 @@ export const AppContent: React.FC = () => {
   const [isRecruiterOpen, setIsRecruiterOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [customPhotoUrl, setCustomPhotoUrl] = useState<string>('');
-  const [is404, setIs404] = useState(false);
+  const [is404, setIs404] = useState<boolean>(() => {
+    const path = window.location.pathname;
+    return !VALID_ROOT_PATHS.has(path) || window.location.hash === '#404';
+  });
 
   useEffect(() => {
-    // Check if path is unknown 404
-    const path = window.location.pathname;
-    if (path !== '/' && path !== '' && !path.startsWith('/#')) {
-      // In SPA, handles root or 404
-    }
-
-    // Custom sleek initial loading preloader
     const timer = setTimeout(() => {
       setLoading(false);
     }, 600);
@@ -59,12 +71,26 @@ export const AppContent: React.FC = () => {
   }, []);
 
   if (is404) {
-    return <NotFound onBackToHome={() => setIs404(false)} />;
+    return (
+      <NotFound
+        onBackToHome={() => {
+          window.history.replaceState({}, '', './');
+          setIs404(false);
+        }}
+      />
+    );
   }
 
   return (
     <div className="relative min-h-screen text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200">
-      
+      {/* Accessible Skip Link */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-cyan-400 focus:text-slate-950 focus:font-bold focus:text-xs"
+      >
+        Skip to main content
+      </a>
+
       {/* Custom Preloader / Loading Transition */}
       {loading && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#060A17] transition-opacity duration-500">
@@ -93,90 +119,115 @@ export const AppContent: React.FC = () => {
 
       {/* Main Content Layout */}
       <div className="relative z-10 flex flex-col min-h-screen">
-        
         {/* Navigation Bar */}
-        <Navbar 
+        <Navbar
           onOpenResume={() => setIsResumeOpen(true)}
           onOpenRecruiter={() => setIsRecruiterOpen(true)}
           onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
         />
 
-        {/* Hero Section */}
-        <main className="flex-1">
+        {/* Hero & Page Sections */}
+        <main id="main-content" className="flex-1">
           <Hero
             onOpenResume={() => setIsResumeOpen(true)}
             onOpenPhotoModal={() => setIsPhotoModalOpen(true)}
             customPhotoUrl={customPhotoUrl}
           />
 
-          {/* About Me Section */}
-          <About />
+          <Reveal>
+            <About />
+          </Reveal>
 
-          {/* Technical Skills Section */}
-          <Skills />
+          <Reveal>
+            <Skills />
+          </Reveal>
 
-          {/* Featured Projects Section */}
-          <Projects />
+          <Reveal>
+            <DeveloperTerminal />
+          </Reveal>
 
-          {/* Education Section */}
-          <Education />
+          <Reveal>
+            <Projects />
+          </Reveal>
 
-          {/* Certifications Section (13 Infosys Springboard Certs) */}
-          <Certifications />
+          <Reveal>
+            <EngineeringInsights />
+          </Reveal>
 
-          {/* Hackathons & Achievements Section */}
-          <Hackathons />
+          <Reveal>
+            <Education />
+          </Reveal>
 
-          {/* Career & Opportunities Section */}
-          <ExploringOpportunities />
+          <Reveal>
+            <Certifications />
+          </Reveal>
 
-          {/* GitHub Integration Section */}
-          <GitHubSection />
+          <Reveal>
+            <Hackathons />
+          </Reveal>
 
-          {/* Contact Section */}
-          <Contact />
+          <Reveal>
+            <ExploringOpportunities />
+          </Reveal>
+
+          <Reveal>
+            <GitHubSection />
+          </Reveal>
+
+          <Reveal>
+            <Contact />
+          </Reveal>
         </main>
 
         {/* Footer */}
         <Footer />
       </div>
 
-      {/* Interactive Modals */}
-      <ResumeModal
-        isOpen={isResumeOpen}
-        onClose={() => setIsResumeOpen(false)}
-      />
+      {/* Interactive Modals (Lazy-loaded for faster initial bundle) */}
+      <Suspense fallback={null}>
+        {isResumeOpen && (
+          <ResumeModal
+            isOpen={isResumeOpen}
+            onClose={() => setIsResumeOpen(false)}
+          />
+        )}
 
-      <PhotoUploadModal
-        isOpen={isPhotoModalOpen}
-        onClose={() => setIsPhotoModalOpen(false)}
-        onPhotoSelected={(url) => setCustomPhotoUrl(url)}
-        currentPhotoUrl={customPhotoUrl}
-      />
+        {isPhotoModalOpen && (
+          <PhotoUploadModal
+            isOpen={isPhotoModalOpen}
+            onClose={() => setIsPhotoModalOpen(false)}
+            onPhotoSelected={(url) => setCustomPhotoUrl(url)}
+            currentPhotoUrl={customPhotoUrl}
+          />
+        )}
 
-      <RecruiterModal
-        isOpen={isRecruiterOpen}
-        onClose={() => setIsRecruiterOpen(false)}
-        onOpenResume={() => setIsResumeOpen(true)}
-        onOpenProjects={() => {
-          const el = document.getElementById('projects');
-          el?.scrollIntoView({ behavior: 'smooth' });
-        }}
-      />
+        {isRecruiterOpen && (
+          <RecruiterModal
+            isOpen={isRecruiterOpen}
+            onClose={() => setIsRecruiterOpen(false)}
+            onOpenResume={() => setIsResumeOpen(true)}
+            onOpenProjects={() => {
+              const el = document.getElementById('projects');
+              el?.scrollIntoView({ behavior: 'smooth' });
+            }}
+          />
+        )}
 
-      <CommandPalette
-        isOpen={isCommandPaletteOpen}
-        onClose={() => setIsCommandPaletteOpen(false)}
-        onOpenResume={() => setIsResumeOpen(true)}
-        onOpenRecruiter={() => setIsRecruiterOpen(true)}
-      />
+        {isCommandPaletteOpen && (
+          <CommandPalette
+            isOpen={isCommandPaletteOpen}
+            onClose={() => setIsCommandPaletteOpen(false)}
+            onOpenResume={() => setIsResumeOpen(true)}
+            onOpenRecruiter={() => setIsRecruiterOpen(true)}
+          />
+        )}
 
-      {/* Floating Ask Santhosh AI Assistant */}
-      <AIAssistantWidget
-        onOpenResume={() => setIsResumeOpen(true)}
-        onOpenRecruiter={() => setIsRecruiterOpen(true)}
-      />
-
+        {/* Floating Ask Santhosh AI Assistant */}
+        <AIAssistantWidget
+          onOpenResume={() => setIsResumeOpen(true)}
+          onOpenRecruiter={() => setIsRecruiterOpen(true)}
+        />
+      </Suspense>
     </div>
   );
 };

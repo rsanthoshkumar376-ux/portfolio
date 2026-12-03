@@ -20,7 +20,7 @@ export const Contact: React.FC = () => {
     message: ''
   });
 
-  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'mailto_fallback' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
@@ -79,29 +79,24 @@ export const Contact: React.FC = () => {
         });
         setFormData({ name: '', email: '', subject: '', message: '' });
       } else {
-        // Fallback: If Web3Forms has any rate restriction, we provide direct mailto action
+        // Fallback: open user's email client honestly without claiming server delivery
         const mailtoUrl = `mailto:${personalInfo.email}?subject=${encodeURIComponent(
           formData.subject || `Inquiry from ${formData.name}`
         )}&body=${encodeURIComponent(
           `From: ${formData.name} (${formData.email})\n\nMessage:\n${formData.message}`
         )}`;
         window.location.href = mailtoUrl;
-        setStatus('success');
-        confetti({
-          particleCount: 50,
-          spread: 60,
-          origin: { y: 0.6 }
-        });
+        setStatus('mailto_fallback');
       }
     } catch (err) {
-      // In case of network offline, gracefully route to default email client
+      // Network offline or API blocked: route cleanly to email app
       const mailtoUrl = `mailto:${personalInfo.email}?subject=${encodeURIComponent(
         formData.subject || `Inquiry from ${formData.name}`
       )}&body=${encodeURIComponent(
         `From: ${formData.name} (${formData.email})\n\nMessage:\n${formData.message}`
       )}`;
       window.location.href = mailtoUrl;
-      setStatus('success');
+      setStatus('mailto_fallback');
     }
   };
 
@@ -310,6 +305,19 @@ export const Contact: React.FC = () => {
                       <p className="font-bold">Thank you for reaching out!</p>
                       <p className="text-[11px] text-emerald-200">
                         Your message has been delivered to Santhosh ({personalInfo.email}).
+                      </p>
+                    </div>
+                  </div>
+                )}
+
+                {/* Honest Mailto Fallback Banner */}
+                {status === 'mailto_fallback' && (
+                  <div className="p-4 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-200 text-xs flex items-center gap-2">
+                    <Mail className="w-5 h-5 shrink-0 text-cyan-400" />
+                    <div>
+                      <p className="font-bold">Email app opened to complete your message</p>
+                      <p className="text-[11px] text-slate-300">
+                        Direct form delivery wasn&apos;t available right now—please click Send in your email client or write directly to <span className="font-mono text-cyan-300">{personalInfo.email}</span>.
                       </p>
                     </div>
                   </div>

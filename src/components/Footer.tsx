@@ -26,7 +26,9 @@ export const Footer: React.FC = () => {
   const navLinks = [
     { label: 'About', href: '#about' },
     { label: 'Skills', href: '#skills' },
+    { label: 'CS & CLI', href: '#cs-foundations' },
     { label: 'Projects', href: '#projects' },
+    { label: 'Insights', href: '#insights' },
     { label: 'Education', href: '#education' },
     { label: 'Certifications', href: '#certifications' },
     { label: 'Hackathons', href: '#hackathons' },
