@@ -21,10 +21,10 @@ import type {
 export const personalInfo = {
   name: "Santhosh Kumar R.",
   initials: "SK",
-  title: "Aspiring AI & Data Science Engineer | Software Developer",
+  title: "Aspiring AI & ML Engineer | Software Developer",
   college: "Rajalakshmi Institute of Technology (RIT)",
   collegeAbbr: "RIT Chennai",
-  department: "Artificial Intelligence and Data Science",
+  department: "Artificial Intelligence and Machine Learning (AIML)",
   email: "rsanthoshkumar376@gmail.com",
   linkedIn: "https://www.linkedin.com/in/santhosh-kumar-r-1892553b4/",
   github: "https://github.com/santhoshkumarr376",
@@ -34,7 +34,7 @@ export const personalInfo = {
   location: "Chennai, Tamil Nadu, India",
   experienceStatus: "Fresher – Actively seeking internships & junior developer roles",
   careerObjective:
-    "To become a skilled AI and Data Science Engineer by developing practical software applications, exploring artificial intelligence, participating in hackathons and solving real-world problems through technology.",
+    "To become a skilled AI and Machine Learning Engineer by developing practical software applications, exploring artificial intelligence, participating in hackathons and solving real-world problems through technology.",
   tagline: "I build practical digital solutions using programming, web technologies and artificial intelligence.",
   
   // NOTE: Place your custom profile image in `/public/images/profile.jpg`
@@ -45,7 +45,7 @@ export const personalInfo = {
 
 export const aboutData = {
   intro:
-    "I am an Artificial Intelligence and Data Science engineering student at Rajalakshmi Institute of Technology (RIT), Chennai. I have a passion for transforming real-world challenges into reliable software systems and data-driven solutions.",
+    "I am an Artificial Intelligence and Machine Learning (AIML) engineering student at Rajalakshmi Institute of Technology (RIT), Chennai. I have a passion for transforming real-world challenges into reliable software systems and intelligent, data-driven solutions.",
   philosophy:
     "Rather than treating engineering as purely theoretical, I believe in learning by building. From architecting end-to-end solar management platforms like MRS SOLAR to designing AI-driven compliance workflows, I focus on clean code, practical system architecture, and impactful technology.",
   interests: [
@@ -58,7 +58,7 @@ export const aboutData = {
     { title: "Innovation & Hackathons", description: "Rapid prototyping, collaborative problem-solving, and presenting functional ideas." }
   ],
   stats: [
-    { label: "Engineering Major", value: "AI & Data Science" },
+    { label: "Engineering Major", value: "AI & ML (AIML)" },
     { label: "Institution", value: "RIT Chennai" },
     { label: "Certifications", value: "13 Completed" },
     { label: "Work Experience", value: "Fresher / Ready to Intern" }
@@ -228,12 +228,12 @@ export const featuredProjects: Project[] = [
 
 export const educationData: EducationItem[] = [
   {
-    degree: "Bachelor of Engineering / Technology (B.Tech)",
-    department: "Artificial Intelligence and Data Science",
+    degree: "Bachelor of Engineering / Technology (B.Tech / B.E.)",
+    department: "Artificial Intelligence and Machine Learning (AIML)",
     institution: "Rajalakshmi Institute of Technology (RIT)",
     location: "Chennai, Tamil Nadu, India",
     description:
-      "Currently pursuing foundational and advanced engineering principles in Artificial Intelligence, Data Science, Machine Learning, and Software Systems. Engaging actively in lab work, algorithmic problem solving, and technical competitions.",
+      "Currently pursuing foundational and advanced engineering principles in Artificial Intelligence, Machine Learning, Deep Learning, and Software Systems. Engaging actively in lab work, algorithmic problem solving, and technical competitions.",
     coreSubjects: [
       "Data Structures & Algorithms",
       "Object Oriented Programming (Java/Python)",
@@ -430,9 +430,9 @@ export const hackathonsData: HackathonItem[] = [
 
 export const careerOpportunities: CareerOpportunity[] = [
   {
-    role: "AI & Data Science Intern",
+    role: "AI & ML Intern",
     type: "Internship / Trainee",
-    focus: "Applied AI, Data Pipeline Cleaning, ML Exploration, LLM Integration",
+    focus: "Applied AI, Machine Learning, LLM Integration, Data Pipelines",
     description: "Eager to assist engineering teams in preparing datasets, integrating AI APIs like Gemini, and evaluating machine learning workflows.",
     icon: "Brain"
   },

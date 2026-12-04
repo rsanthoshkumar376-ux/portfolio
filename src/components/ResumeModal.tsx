@@ -90,7 +90,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                 SANTHOSH KUMAR R.
               </h1>
               <p className="text-sm font-semibold text-blue-700 mt-0.5">
-                Aspiring AI &amp; Data Science Engineer | Software Developer
+                Aspiring AI &amp; ML Engineer | Software Developer
               </p>
               <p className="text-xs text-slate-600">
                 Rajalakshmi Institute of Technology (RIT), Chennai

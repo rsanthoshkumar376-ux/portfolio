@@ -69,7 +69,7 @@ export const RecruiterModal: React.FC<RecruiterModalProps> = ({
                 Santhosh Kumar R.
               </h3>
               <p className="text-xs text-slate-300">
-                Aspiring AI &amp; Data Science Engineer | Software Developer
+                Aspiring AI &amp; ML Engineer | Software Developer
               </p>
             </div>
           </div>
@@ -93,7 +93,7 @@ export const RecruiterModal: React.FC<RecruiterModalProps> = ({
             </div>
             <p className="text-white font-semibold">Rajalakshmi Institute of Technology</p>
             <p className="text-slate-400 text-[11px]">
-              B.Tech in Artificial Intelligence &amp; Data Science (Fresher candidate, Chennai).
+              B.Tech in Artificial Intelligence &amp; Machine Learning (AIML) — Fresher, Chennai.
             </p>
           </div>
 

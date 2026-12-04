@@ -55,7 +55,7 @@ export const About: React.FC = () => {
                 <div>
                   <h3 className="text-lg font-bold text-white">Undergraduate Engineering Journey</h3>
                   <p className="text-xs text-cyan-400 font-mono">
-                    Rajalakshmi Institute of Technology • AI &amp; Data Science
+                    Rajalakshmi Institute of Technology • AI &amp; Machine Learning (AIML)
                   </p>
                 </div>
               </div>

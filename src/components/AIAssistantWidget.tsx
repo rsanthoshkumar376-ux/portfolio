@@ -95,7 +95,7 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
     if (q.includes('intern') || q.includes('hire') || q.includes('job') || q.includes('available') || q.includes('opportunity')) {
       confetti({ particleCount: 50, spread: 60, origin: { y: 0.8 } });
       return {
-        text: "Yes! Santhosh is an aspiring AI & Data Science Engineer and active fresher who is immediately available for Summer/Fall software development, full-stack, and AI engineering internships. You can connect with him directly at rsanthoshkumar376@gmail.com.",
+        text: "Yes! Santhosh is an aspiring AI & Machine Learning (AIML) Engineer and active fresher who is immediately available for software development, full-stack, and AI/ML engineering internships. You can connect with him directly at rsanthoshkumar376@gmail.com.",
         actionButton: {
           label: "Open 30s Recruiter Snapshot",
           action: () => onOpenRecruiter()
@@ -105,7 +105,7 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
 
     if (q.includes('college') || q.includes('rit') || q.includes('education') || q.includes('degree') || q.includes('university')) {
       return {
-        text: "Santhosh is pursuing his Engineering degree at Rajalakshmi Institute of Technology (RIT), Chennai, majoring in Artificial Intelligence and Data Science. His coursework includes Data Structures, Machine Learning Foundations, DBMS, and Object-Oriented Programming.",
+        text: "Santhosh is pursuing his Engineering degree at Rajalakshmi Institute of Technology (RIT), Chennai, majoring in Artificial Intelligence and Machine Learning (AIML). His coursework includes Data Structures, Machine Learning Foundations, DBMS, and Object-Oriented Programming.",
         actionButton: {
           label: "View Education Timeline",
           action: () => {
@@ -118,7 +118,7 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
 
     if (q.includes('certif') || q.includes('infosys') || q.includes('course') || q.includes('springboard')) {
       return {
-        text: "Santhosh has completed 13 verified Infosys Springboard certifications focusing heavily on AI & Data Science: Data Science, Deep Learning, Natural Language Processing, OpenAI GPT-3, Generative Models, Prompt Engineering, Computer Vision 101, RPA, and Agile Scrum.",
+        text: "Santhosh has completed 13 verified Infosys Springboard certifications focusing heavily on AI & Machine Learning: Deep Learning, Natural Language Processing, OpenAI GPT-3, Generative Models, Prompt Engineering, Computer Vision 101, Data Science, RPA, and Agile Scrum.",
         actionButton: {
           label: "Browse 13 Verified Certifications",
           action: () => {
@@ -154,7 +154,7 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
 
     // Default intelligent contextual response
     return {
-      text: `Santhosh Kumar R. is an aspiring AI & Data Science Engineer at Rajalakshmi Institute of Technology. He specializes in building practical software applications including MRS SOLAR, Nourish Network, and AICTE Validation System. Feel free to ask about his skills, projects, or email him at ${personalInfo.email}.`,
+      text: `Santhosh Kumar R. is an aspiring AI & Machine Learning (AIML) Engineer at Rajalakshmi Institute of Technology. He specializes in building practical software applications including MRS SOLAR, Nourish Network, and AICTE Validation System. Feel free to ask about his skills, projects, or email him at ${personalInfo.email}.`,
       actionButton: {
         label: "Contact Santhosh",
         action: () => {

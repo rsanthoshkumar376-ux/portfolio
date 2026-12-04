@@ -56,7 +56,7 @@ export const Footer: React.FC = () => {
                   SANTHOSH KUMAR R.
                 </h3>
                 <p className="text-xs text-cyan-400 font-mono">
-                  Aspiring AI &amp; Data Science Engineer
+                  Aspiring AI &amp; ML Engineer
                 </p>
               </div>
             </div>

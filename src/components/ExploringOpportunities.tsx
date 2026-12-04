@@ -40,7 +40,7 @@ export const ExploringOpportunities: React.FC = () => {
             Currently Exploring <span className="text-gradient-cyan">Opportunities</span>
           </h2>
           <p className="text-sm sm:text-base text-slate-300 dark:text-slate-300 light:text-slate-600">
-            As a motivated fresher with a solid foundation in AI, Data Science, and full-stack software development, I am actively seeking internships, collaborative projects, and hackathon teams.
+            As a motivated AIML fresher with a solid foundation in Artificial Intelligence, Machine Learning, and full-stack software development, I am actively seeking internships, collaborative projects, and hackathon teams.
           </p>
         </div>
 

@@ -107,7 +107,7 @@ export const AppContent: React.FC = () => {
                 SANTHOSH KUMAR R.
               </p>
               <p className="text-xs text-cyan-400 font-mono">
-                Aspiring AI &amp; Data Science Engineer
+                Aspiring AI &amp; ML Engineer (AIML)
               </p>
             </div>
           </div>

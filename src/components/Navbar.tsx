@@ -83,7 +83,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 SANTHOSH KUMAR R.
               </span>
               <span className="block text-[10px] font-mono text-cyan-400/80 -mt-0.5 tracking-wide">
-                AI &amp; Data Science
+                AI &amp; Machine Learning
               </span>
             </div>
           </a>

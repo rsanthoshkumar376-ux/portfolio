@@ -28,10 +28,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onOpenPhotoModal, cust
   
   // Rotating animated titles
   const titles = [
-    "Aspiring AI & Data Science Engineer",
+    "Aspiring AI & ML Engineer",
+    "AIML Engineering Student",
     "Full-Stack Web Developer",
-    "Practical Problem Solver",
-    "Hackathon Innovator"
+    "Practical Problem Solver"
   ];
   const [titleIndex, setTitleIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState("");
@@ -208,7 +208,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onOpenPhotoModal, cust
                       </div>
                       <div className="space-y-1">
                         <p className="text-sm font-semibold text-slate-200">Santhosh Kumar R.</p>
-                        <p className="text-xs text-cyan-400 font-mono">B.Tech AI &amp; Data Science</p>
+                        <p className="text-xs text-cyan-400 font-mono">B.Tech AI &amp; ML (AIML)</p>
                         <p className="text-[11px] text-slate-400">Rajalakshmi Institute of Technology</p>
                       </div>
                       <div className="pt-2">

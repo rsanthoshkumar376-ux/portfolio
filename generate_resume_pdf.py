@@ -9,7 +9,7 @@ def create_resume_pdf(filename: str) -> None:
 (SANTHOSH KUMAR R.) Tj
 /F1 10.5 Tf
 0 -19 Td
-(Aspiring AI & Data Science Engineer | Software Developer) Tj
+(Aspiring AI & ML Engineer | Software Developer) Tj
 /F2 9 Tf
 0 -14 Td
 (Rajalakshmi Institute of Technology, Chennai | rsanthoshkumar376@gmail.com) Tj
@@ -23,7 +23,7 @@ def create_resume_pdf(filename: str) -> None:
 (CAREER OBJECTIVE) Tj
 /F2 9 Tf
 0 -14 Td
-(To become a skilled AI and Data Science Engineer by developing practical software applications,) Tj
+(To become a skilled AI and Machine Learning Engineer by developing practical software applications,) Tj
 0 -12 Td
 (exploring artificial intelligence, participating in hackathons and solving real-world problems.) Tj
 
@@ -35,7 +35,7 @@ def create_resume_pdf(filename: str) -> None:
 (Rajalakshmi Institute of Technology \\(RIT\\), Chennai) Tj
 /F2 9 Tf
 0 -12 Td
-(Bachelor of Engineering / Technology \\(B.Tech\\) in Artificial Intelligence and Data Science) Tj
+(Bachelor of Engineering / Technology \\(B.Tech / B.E.\\) in Artificial Intelligence and Machine Learning \\(AIML\\)) Tj
 0 -12 Td
 (Core Coursework: Data Structures & Algorithms, DBMS & SQL, OOP \\(Java/Python\\), Machine Learning, AI) Tj
 
@@ -102,7 +102,7 @@ def create_resume_pdf(filename: str) -> None:
 0 -14 Td
 (Hackathons: Smart India Hackathon \\(SIH\\) Participant; Designathon 2.0 Participant; RIT Technical Symposia.) Tj
 0 -12 Td
-(Availability: Fresher candidate immediately available for AI/Data Science & Full-Stack Internships.) Tj
+(Availability: Fresher candidate immediately available for AI/ML & Full-Stack Internships.) Tj
 ET"""
 
     objects = [

@@ -17,7 +17,7 @@ export const Education: React.FC = () => {
             Education &amp; <span className="text-gradient-cyan">Academics</span>
           </h2>
           <p className="text-sm sm:text-base text-slate-300 dark:text-slate-300 light:text-slate-600">
-            Formal undergraduate engineering curriculum in Artificial Intelligence and Data Science at Rajalakshmi Institute of Technology.
+            Formal undergraduate engineering curriculum in Artificial Intelligence and Machine Learning (AIML) at Rajalakshmi Institute of Technology.
           </p>
         </div>
 
