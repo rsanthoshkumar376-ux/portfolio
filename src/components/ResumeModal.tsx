@@ -69,6 +69,15 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               <span>Download PDF</span>
             </a>
 
+            <a
+              href={personalInfo.resumeDocxPath}
+              download="Santhosh_Kumar_R_Resume.docx"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 transition-colors"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Download Word (.docx)</span>
+            </a>
+
             <button
               onClick={onClose}
               className="p-1.5 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors ml-2"
@@ -259,7 +268,9 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
         {/* Instructions Note in Footer (Hidden in Print) */}
         <div className="no-print mt-8 pt-4 border-t border-slate-200 text-center text-xs text-slate-500 font-mono">
-          <span>You can replace the downloadable PDF by placing your file in </span>
+          <span>Replace your downloadable resume by placing </span>
+          <code className="text-blue-600 bg-slate-100 px-1 py-0.5 rounded">public/resume-santhosh-kumar.docx</code>
+          <span> or </span>
           <code className="text-blue-600 bg-slate-100 px-1 py-0.5 rounded">public/resume-santhosh-kumar.pdf</code>
         </div>
 

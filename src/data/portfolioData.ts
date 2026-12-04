@@ -41,6 +41,7 @@ export const personalInfo = {
   // The website will automatically use it, or fallback to the sleek interactive avatar below.
   avatarPlaceholder: "./images/profile.jpg",
   resumePath: "./resume-santhosh-kumar.pdf",
+  resumeDocxPath: "./resume-santhosh-kumar.docx",
 };
 
 export const aboutData = {
