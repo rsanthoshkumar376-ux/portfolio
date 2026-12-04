@@ -32,10 +32,12 @@ def create_resume_pdf(filename: str) -> None:
 (EDUCATION) Tj
 /F1 9.5 Tf
 0 -14 Td
-(Rajalakshmi Institute of Technology \\(RIT\\), Chennai) Tj
+(Rajalakshmi Institute of Technology \\(RIT\\), Chennai - Anna University) Tj
 /F2 9 Tf
 0 -12 Td
-(Bachelor of Engineering / Technology \\(B.Tech / B.E.\\) in Artificial Intelligence and Machine Learning \\(AIML\\)) Tj
+(B.E. Computer Science & Engineering \\(AI & ML\\) - 1st Year \\(2025 - Present\\)) Tj
+0 -12 Td
+(Higher Secondary \\(Class XII\\): 82% \\(2025, State Board of Tamil Nadu\\) | Class X: 77% \\(2022\\)) Tj
 0 -12 Td
 (Core Coursework: Data Structures & Algorithms, DBMS & SQL, OOP \\(Java/Python\\), Machine Learning, AI) Tj
 

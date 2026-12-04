@@ -229,12 +229,12 @@ export const featuredProjects: Project[] = [
 
 export const educationData: EducationItem[] = [
   {
-    degree: "Bachelor of Engineering / Technology (B.Tech / B.E.)",
-    department: "Artificial Intelligence and Machine Learning (AIML)",
-    institution: "Rajalakshmi Institute of Technology (RIT)",
+    degree: "B.E. Computer Science & Engineering (AI & ML) — 1st Year",
+    department: "Artificial Intelligence and Machine Learning (2025 – Present)",
+    institution: "Rajalakshmi Institute of Technology (RIT) — Anna University",
     location: "Chennai, Tamil Nadu, India",
     description:
-      "Currently pursuing foundational and advanced engineering principles in Artificial Intelligence, Machine Learning, Deep Learning, and Software Systems. Engaging actively in lab work, algorithmic problem solving, and technical competitions.",
+      "Pursuing foundational and advanced engineering principles in Artificial Intelligence, Machine Learning, Deep Learning, and Software Systems. Engaging actively in lab work, algorithmic problem solving, and technical competitions.",
     coreSubjects: [
       "Data Structures & Algorithms",
       "Object Oriented Programming (Java/Python)",
@@ -245,8 +245,42 @@ export const educationData: EducationItem[] = [
     ],
     academicFocus: [
       "Hands-on application development alongside theoretical concepts",
-      "Active participant in technical club initiatives and coding challenges",
+      "Active participant in technical club initiatives, Web3 Workshop & Summit (2025), and Build with AI Event (2025)",
       "Building practical solutions for renewable energy and civic workflows"
+    ]
+  },
+  {
+    degree: "Higher Secondary Certificate (Class XII)",
+    department: "State Board of Tamil Nadu (2025 | 82%)",
+    institution: "Higher Secondary Education",
+    location: "Tamil Nadu, India",
+    description:
+      "Completed Class XII under the State Board of Tamil Nadu with 82% aggregate, building a strong analytical foundation in Mathematics, Physics, and Computer Science.",
+    coreSubjects: [
+      "Mathematics",
+      "Physics",
+      "Chemistry",
+      "Computer Science"
+    ],
+    academicFocus: [
+      "Achieved 82% aggregate in State Board examinations (2025)"
+    ]
+  },
+  {
+    degree: "Secondary School Certificate (Class X)",
+    department: "State Board of Tamil Nadu (2022 | 77%)",
+    institution: "Secondary School Education",
+    location: "Tamil Nadu, India",
+    description:
+      "Completed Class X under the State Board of Tamil Nadu with 77% aggregate.",
+    coreSubjects: [
+      "Mathematics",
+      "Science",
+      "English",
+      "Tamil"
+    ],
+    academicFocus: [
+      "Achieved 77% aggregate in State Board examinations (2022)"
     ]
   }
 ];
