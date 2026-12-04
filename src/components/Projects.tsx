@@ -21,6 +21,11 @@ import { GitHubIcon } from './Icons';
 export const Projects: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [filter, setFilter] = useState<string>('All');
+  const [hiddenImages, setHiddenImages] = useState<Record<string, boolean>>({});
+
+  const markImageHidden = (id: string) => {
+    setHiddenImages((prev) => ({ ...prev, [id]: true }));
+  };
 
   const categories = ['All', 'Flagship Platform', 'AI & System Design', 'Full-Stack'];
 
@@ -199,8 +204,24 @@ export const Projects: React.FC = () => {
 
               </div>
 
-              {/* Right Column: Architectural Flow Diagram Preview (5 Cols) */}
-              <div className="lg:col-span-5 flex flex-col justify-center">
+              {/* Right Column: Live UI Preview + Grid-Tied Flow Diagram (5 Cols) */}
+              <div className="lg:col-span-5 flex flex-col justify-center space-y-4">
+                {!hiddenImages[solarProject.id] && solarProject.image && (
+                  <div className="rounded-2xl overflow-hidden border border-cyan-500/30 bg-slate-950/90 shadow-xl">
+                    <div className="px-3.5 py-2 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between text-[11px] font-mono">
+                      <span className="text-cyan-300 font-semibold">MRS SOLAR — Portal UI</span>
+                      <span className="text-slate-400">Live Build Preview</span>
+                    </div>
+                    <img
+                      src={solarProject.image}
+                      alt={`${solarProject.title} interface preview`}
+                      loading="lazy"
+                      onError={() => markImageHidden(solarProject.id)}
+                      className="w-full aspect-[16/9] object-cover object-top hover:scale-[1.02] transition-transform duration-300"
+                    />
+                  </div>
+                )}
+
                 <div className="rounded-2xl bg-gradient-to-b from-slate-900/90 to-[#060A17] border border-cyan-500/30 p-5 space-y-4 shadow-xl">
                   
                   <div className="flex items-center justify-between pb-3 border-b border-slate-800">
@@ -314,6 +335,19 @@ export const Projects: React.FC = () => {
                     {project.status}
                   </span>
                 </div>
+
+                {/* Real Project Preview Screenshot (auto-hides if conceptual without asset) */}
+                {!hiddenImages[project.id] && project.image && (
+                  <div className="rounded-2xl overflow-hidden border border-slate-800 bg-slate-950/90">
+                    <img
+                      src={project.image}
+                      alt={`${project.title} preview`}
+                      loading="lazy"
+                      onError={() => markImageHidden(project.id)}
+                      className="w-full aspect-[16/9] object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
+                    />
+                  </div>
+                )}
 
                 {/* Title */}
                 <div>

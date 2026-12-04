@@ -22,6 +22,7 @@ interface ProjectModalProps {
 
 export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
   const [activeTab, setActiveTab] = useState<'overview' | 'architecture'>('overview');
+  const [hiddenImages, setHiddenImages] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     setActiveTab('overview');
@@ -116,6 +117,16 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         {/* TAB 1: OVERVIEW */}
         {activeTab === 'overview' && (
           <div className="space-y-6">
+            {!hiddenImages[project.id] && project.image && (
+              <div className="rounded-2xl overflow-hidden border border-cyan-500/25 bg-slate-950">
+                <img
+                  src={project.image}
+                  alt={`${project.title} screenshot`}
+                  onError={() => setHiddenImages((prev) => ({ ...prev, [project.id]: true }))}
+                  className="w-full max-h-64 object-cover object-top"
+                />
+              </div>
+            )}
             
             {/* Critical Grid-Tied Architecture Callout */}
             {project.gridTiedRequirement && (

@@ -110,8 +110,12 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               </p>
               <p className="flex sm:justify-end items-center gap-1.5">
                 <GitHubIcon className="w-3.5 h-3.5 text-blue-600" />
+                <a href={personalInfo.githubReposUrl} target="_blank" rel="noreferrer" className="hover:underline">
+                  github.com/{personalInfo.githubReposUsername}
+                </a>
+                <span>•</span>
                 <a href={personalInfo.github} target="_blank" rel="noreferrer" className="hover:underline">
-                  github.com/{personalInfo.githubUsername}
+                  @{personalInfo.githubUsername}
                 </a>
               </p>
             </div>
@@ -229,7 +233,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                   Proposed compliance validation engine for scrutinizing college approval applications, verifying infrastructure records, and flagging filing anomalies with human-in-the-loop review.
                 </p>
                 <p className="text-[11px] text-slate-500 font-mono">
-                  Tech: Python, FastAPI / Node.js, React, Document Verification Concepts, SQL
+                  Tech: Python, FastAPI / Node.js, React, Document Verification Concepts, SQL | Live: ai-verify-db.vercel.app
                 </p>
               </div>
 
