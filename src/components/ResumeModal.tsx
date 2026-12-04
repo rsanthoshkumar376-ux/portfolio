@@ -42,8 +42,8 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
         onClick={(e) => e.stopPropagation()}
       >
         
-        {/* Modal Controls Bar (hidden during printing) */}
-        <div className="no-print flex items-center justify-between pb-6 mb-6 border-b border-slate-200">
+        {/* Modal Controls Bar (hidden during printing, sticky so Exit is always visible) */}
+        <div className="no-print sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2 bg-white/95 backdrop-blur-sm -mx-6 sm:-mx-10 px-6 sm:px-10 pt-4 pb-4 mb-6 border-b border-slate-200 rounded-t-3xl">
           <div className="flex items-center gap-2">
             <FileText className="w-5 h-5 text-blue-600" />
             <span className="font-bold text-sm text-slate-700">
@@ -80,9 +80,11 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
             <button
               onClick={onClose}
-              className="p-1.5 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors ml-2"
+              aria-label="Exit resume preview"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition-colors ml-1"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
+              <span>Exit</span>
             </button>
           </div>
         </div>
