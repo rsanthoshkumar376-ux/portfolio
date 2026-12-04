@@ -65,7 +65,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onOpenPhotoModal, cust
   const activePhoto = customPhotoUrl || personalInfo.avatarPlaceholder;
 
   return (
-    <section id="home" className="relative min-h-[92vh] flex items-center pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+    <section id="home" className="relative min-h-[92vh] flex items-center pt-24 pb-20 lg:pt-28 lg:pb-24 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
@@ -92,10 +92,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onOpenPhotoModal, cust
                 Hi, I'm
               </p>
               <h1 className="text-4xl sm:text-6xl xl:text-7xl font-extrabold tracking-tight text-white leading-tight">
-                <span className="bg-gradient-to-r from-white via-slate-100 to-cyan-200 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-white via-slate-100 to-cyan-200 light:from-slate-900 light:via-slate-800 light:to-blue-800 bg-clip-text text-transparent">
                   SANTHOSH
                 </span>{' '}
-                <span className="bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 light:from-cyan-600 light:via-blue-600 light:to-indigo-700 bg-clip-text text-transparent">
                   KUMAR R.
                 </span>
               </h1>
@@ -187,7 +187,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onOpenPhotoModal, cust
               <div className="relative rounded-3xl glass-card p-6 sm:p-7 border border-cyan-500/30 shadow-2xl">
                 
                 {/* Photo Display Frame */}
-                <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-gradient-to-b from-[#0A1128] to-[#060A17] border border-cyan-500/20 flex flex-col items-center justify-center group/photo">
+                <div className="relative aspect-[4/4.3] rounded-2xl overflow-hidden bg-gradient-to-b from-[#0A1128] to-[#060A17] border border-cyan-500/20 flex flex-col items-center justify-center group/photo">
                   
                   {!photoError ? (
                     <img
@@ -262,8 +262,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onOpenPhotoModal, cust
                 </div>
 
                 {/* Developer Instructions Note */}
-                <p className="text-[11px] text-slate-400 text-center mt-3 font-mono">
-                  Tip: Put <code className="text-cyan-300">profile.jpg</code> in <code className="text-cyan-300">/public/images/</code> to display your photo.
+                <p className="text-[11px] text-slate-400 text-center mt-2.5 font-mono">
+                  Tip: Click the camera icon above or add <code className="text-cyan-300">profile.jpg</code>.
                 </p>
 
               </div>

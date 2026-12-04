@@ -215,7 +215,7 @@ export const AIAssistantWidget: React.FC<AIAssistantWidgetProps> = ({
 
       {/* Floating Chat Drawer */}
       {isOpen && (
-        <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[92vw] sm:w-[410px] h-[540px] max-h-[85vh] glass-panel rounded-3xl border border-cyan-500/40 shadow-2xl bg-[#060A17]/95 flex flex-col overflow-hidden text-slate-100 animate-in slide-in-from-bottom-6 duration-200">
+        <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[80] w-[92vw] sm:w-[410px] h-[540px] max-h-[85vh] glass-panel rounded-3xl border border-cyan-500/40 shadow-2xl bg-[#060A17]/95 flex flex-col overflow-hidden text-slate-100 animate-in slide-in-from-bottom-6 duration-200">
           
           {/* Header */}
           <div className="flex items-center justify-between p-4 border-b border-slate-800 bg-slate-950/70">

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { X, Award, CheckCircle2, ShieldCheck, FileText, ExternalLink, Download, Eye } from 'lucide-react';
 import type { Certificate } from '../types/portfolio';
 
@@ -9,22 +10,39 @@ interface CertificateModalProps {
 
 export const CertificateModal: React.FC<CertificateModalProps> = ({ cert, onClose }) => {
   const [viewMode, setViewMode] = useState<'preview' | 'details'>('preview');
+  const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
     setViewMode('preview');
+    setImgError(false);
   }, [cert?.id]);
+
+  useEffect(() => {
+    if (!cert) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [cert, onClose]);
 
   if (!cert) return null;
 
   const safeFileName = `${cert.title.replace(/[^a-z0-9]+/gi, '_')}_Certificate.pdf`;
+  const previewImagePath = cert.certificateFile ? cert.certificateFile.replace(/\.pdf$/i, '.png') : undefined;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="certificate-modal-title"
+      className="fixed inset-0 z-[80] flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-2xl glass-panel rounded-3xl border border-cyan-500/30 shadow-2xl p-5 sm:p-7 space-y-5 bg-[#060A17]/95 text-slate-100 my-6"
+        className="relative w-full max-w-2xl glass-panel rounded-3xl border border-cyan-500/30 shadow-2xl p-5 sm:p-7 space-y-5 bg-[#060A17]/95 text-slate-100 my-4 sm:my-8"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -37,7 +55,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ cert, onClos
               <span className="text-[11px] font-mono text-cyan-400 font-bold uppercase tracking-wider block">
                 {cert.issuer} • Completed {cert.date}
               </span>
-              <h3 className="text-lg sm:text-2xl font-bold text-white leading-tight">
+              <h3 id="certificate-modal-title" className="text-lg sm:text-2xl font-bold text-white leading-tight">
                 {cert.title}
               </h3>
             </div>
@@ -80,18 +98,19 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ cert, onClos
           </div>
         )}
 
-        {/* Inline PDF Certificate Preview */}
-        {viewMode === 'preview' && cert.certificateFile ? (
+        {/* Crisp Visual Certificate Preview (PNG image rendered from verified PDF) */}
+        {viewMode === 'preview' && previewImagePath && !imgError ? (
           <div className="space-y-2">
-            <div className="w-full h-[340px] sm:h-[410px] rounded-2xl overflow-hidden border border-cyan-500/25 bg-slate-900">
-              <iframe
-                src={`${cert.certificateFile}#toolbar=0&view=FitH`}
-                title={`${cert.title} Certificate PDF`}
-                className="w-full h-full bg-white"
+            <div className="w-full rounded-2xl overflow-hidden border border-cyan-500/25 bg-white shadow-inner">
+              <img
+                src={previewImagePath}
+                alt={`${cert.title} official Infosys Springboard certificate`}
+                onError={() => setImgError(true)}
+                className="w-full h-auto max-h-[420px] object-contain mx-auto"
               />
             </div>
             <p className="text-[11px] text-slate-400 text-center font-mono">
-              If your mobile browser doesn&apos;t display inline PDFs, use <strong>Open PDF</strong> or <strong>Download</strong> below.
+              Official Infosys Springboard certificate with QR verification code. Use <strong>Open PDF</strong> or <strong>Download</strong> for the PDF file.
             </p>
           </div>
         ) : (
@@ -189,6 +208,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ cert, onClos
         </div>
 
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
